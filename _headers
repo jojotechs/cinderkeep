@@ -1,0 +1,20 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/game/app.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/game/style.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/game/index.html
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=600, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=600, must-revalidate

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinderkeep — Free 3D Pixel Tower Defense Browser Game Online</title>
+  <meta name="description" content="Play Cinderkeep free online with zero download! A ~500KB 3D retro dithered pixel tower defense with 6x6 wave-flipping realms, 4-tier towers, and 6 bosses.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090B11">
+  <link rel="canonical" href="https://jojotechs.github.io/cinderkeep/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cinderkeep">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cinderkeep — 3D Pixel Tower Defense Browser Game (Free Online)">
+  <meta property="og:description" content="Instant browser play, zero download. Command a 6x6 wave-flipping 3D pixel diorama across 6 chapters, 4 awakened tower classes, and Endless Calamity mode.">
+  <meta property="og:url" content="https://jojotechs.github.io/cinderkeep/">
+  <meta property="og:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cinderkeep 3D Retro Dithered Tower Defense isometric fortress diorama">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cinderkeep — Free 3D Pixel Tower Defense Browser Game">
+  <meta name="twitter:description" content="Zero-dependency ~500KB raw WebGL2 3D pixel tower defense. Wave-flipping miniature realms, early-call gold rush, and Bone-Crown Necromancer counterplay.">
+  <meta name="twitter:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+
+  <link rel="stylesheet" href="./assets/site.css">
+
+  <!-- Structured Data: VideoGame + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "@id": "https://jojotechs.github.io/cinderkeep/#videogame",
+        "name": "Cinderkeep",
+        "alternateName": "Cinderkeep: 3D Retro Dithered Tower Defense",
+        "url": "https://jojotechs.github.io/cinderkeep/",
+        "image": "https://jojotechs.github.io/cinderkeep/assets/og-cover.png",
+        "description": "A zero-dependency ~500KB 3D retro dithered pixel tower defense browser game featuring a 6x6 wave-flipping miniature diorama, four 4-tier awakened tower classes, six asymmetric chapter bosses, and Endless Calamity mode.",
+        "inLanguage": ["en", "zh-CN"],
+        "genre": ["Tower Defense", "Strategy", "Isometric Pixel Art", "Indie Game"],
+        "playMode": "SinglePlayer",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser, Windows, macOS, Linux, Android, iOS",
+        "gamePlatform": ["Web Browser", "HTML5", "WebGL2", "Android"],
+        "softwareVersion": "1.4.0",
+        "author": {
+          "@type": "Organization",
+          "name": "Doghouse Studio"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Doghouse Studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://jojotechs.github.io/cinderkeep/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I play Cinderkeep free online without downloading anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cinderkeep boots directly in your desktop or mobile browser above the fold using raw WebGL2 and procedural WebAudio in roughly 500KB, requiring zero installation, zero account sign-up, and zero external CDN downloads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you defeat the v1.4.0 Bone-Crown Shadow Necromancer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Necromancer carries 72% Magic Resist, summons three soul-linked Skeleton Vanguards ahead on the road, and casts octagonal Shadow Sigils on clustered knights. Upgrade a Ranger Archer Tower to Lv.2+ to snipe the caster over the frontline—killing the Necromancer triggers Soul Collapse and shatters all summoned skeletons within 0.22 seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Early Wave Call bonus gold work in Cinderkeep?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tapping the top wave banner during the 6.5-second intermission grants max(15, round(14 + remainingSeconds * 4.5)) gold (up to 43g). Calling early in combat when 1 to 4 non-boss stragglers remain grants 24 + 5g per living enemy (up to 44g) and triggers a 3.8-second Warhorn Haste (+18% attack speed) for your defenders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Fortress Sentry Watch ([A]) do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pressing [A] or tapping the top SENTRY badge toggles Fortress Sentry Watch, a tactical commander mode that constructs balanced four-tower formations, upgrades Lv.2 Ranger anti-air snipers, calls safe bonus waves, and shatters Frosthold ice prisons after 0.75 seconds while allowing instant manual override at any moment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop towers from freezing in Chapter 5 Frosthold?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Build Ranger and Arcane towers within the 4.60-unit Campfire Warmth radius of a Siege Bombard Mortar (Lv.1+) or a Lv.2+ Plumed Silver Knight Garrison to prevent periodic Blizzard rime stuns. During the Frostwatch Titan boss fight, tap any ice-encased tower directly to shatter Glacial Freeze immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there an offline Android APK or Endless Mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clearing all 6 campaign chapters (30 waves) unlocks Endless Calamity Mode (Wave 31+) with rotating 5-wave biomes, dual-boss encounters, 6 stacking mutators, and infinite Pinnacle Overclock upgrades. A 982KB standalone offline Android APK is also available."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-hdr">
+    <div class="wrap hdr-inner">
+      <a class="brand" href="./">
+        <img src="./assets/favicon.svg" width="22" height="22" alt="Cinderkeep crest">
+        <span>CINDERKEEP</span>
+        <span class="brand-sub">v1.4.0 · 3D Retro Dithered TD</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./" aria-current="page">Play Game</a>
+        <a href="./how-to-play/">How to Play</a>
+        <a href="./towers-and-synergies/">Towers &amp; Stats</a>
+        <a href="./boss-guide/">Boss Guide</a>
+        <a href="./500kb-webgl2-engine/">500KB Engine</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ABOVE-THE-FOLD ZERO-CLICK INSTANT PLAY STAGE -->
+  <section class="stage-sec" aria-label="Live Game Stage">
+    <div class="wrap wrap-stage">
+      <div class="stage-shell" id="game-stage-shell">
+        <div class="stage-bar">
+          <div class="stage-status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>INSTANT WEBGL2 SANDBOX · ZERO DOWNLOAD (~500KB)</span>
+          </div>
+          <div class="stage-tools" role="toolbar" aria-label="Stage Controls">
+            <button type="button" class="px-btn" id="btn-fullscreen" aria-pressed="false">[▣ Fullscreen]</button>
+            <button type="button" class="px-btn" id="btn-theater" aria-pressed="false">[↔ Theater Mode]</button>
+            <a class="px-btn" href="#play-mirrors" data-track-click="itch_mirror">[itch.io Mirror]</a>
+            <a class="px-btn" href="#play-mirrors" data-track-click="android_apk">[Android APK]</a>
+            <a class="px-btn px-btn-amber" href="#vote-monster" data-track-click="vote_monster">[Vote Next Monster]</a>
+          </div>
+        </div>
+
+        <div class="stage-viewport">
+          <iframe
+            id="game-iframe"
+            src="./game/index.html?lang=en"
+            title="Cinderkeep 3D Retro Dithered Tower Defense — Live Browser Game"
+            allow="fullscreen; gamepad"
+            loading="eager"
+          ></iframe>
+        </div>
+
+        <div class="hook-strip">
+          <div class="hook-keys">
+            <span><strong>3-Sec Quick Hooks:</strong></span>
+            <span>Click Pad to Build (<kbd>1</kbd>–<kbd>4</kbd>)</span>
+            <span>·</span>
+            <span>Tap Wave Banner Early for Bonus Gold (<kbd>Space</kbd>)</span>
+            <span>·</span>
+            <span>Press <kbd>A</kbd> for Sentry Watch</span>
+          </div>
+          <a class="scroll-cue" href="#overview">↓ Tactical Codex &amp; Stats</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap hero-compact" id="overview">
+    <h1>Cinderkeep — 3D Pixel Tower Defense Browser Game (Free Online, No Download)</h1>
+    <p class="lead">
+      <strong>Cinderkeep</strong> is a handcrafted miniature 3D isometric tower defense built from scratch by <strong>Doghouse Studio</strong> in raw WebGL2 and procedural WebAudio. Defend a breathing <code>6×6</code> floating stone diorama whose columns ripple like turning pages between mossy timber keeps, wind-swept maple passes, bioluminescent spore fens, craggy canyons, blizzard citadels, and molten cinder wastes.
+    </p>
+
+    <div class="grid-4">
+      <article class="card">
+        <span class="badge">6×6 Diorama</span>
+        <h3>Wave-Flipping Realms</h3>
+        <p>Every chapter Clear ripples all 36 stone columns into a new biome with live tactical rules—from <code>+20%</code> tailwind sprints in Maplewatch to periodic rockfalls in Crimson Gorge and rime blizzards in Frosthold.</p>
+        <p><a href="./how-to-play/">Explore biome &amp; wave-flip rules →</a></p>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-spore">Lv.4 Awakening</span>
+        <h3>4 Interlocking Tower Classes</h3>
+        <p>No single-tower spam survives. Combine Bastion Garrison road-blockers, armor-sundering Siege Bombards, chain-shocking Arcane Obelisks, and backline-sniping Twin-Bolt Ranger Crossbows.</p>
+        <p><a href="./towers-and-synergies/">See Lv.1–4 DPS &amp; stat tables →</a></p>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-red">v1.4.0 New</span>
+        <h3>Necromancer &amp; 6 Bosses</h3>
+        <p>Counter the new <strong>Shadow Necromancer</strong> (72% MR, 3-wide bone vanguard &amp; <em>Shadow Sigil</em> ground curse) by sniping the caster for instant <strong>Soul Collapse</strong>, plus outsmart 6 anti-cheese bosses.</p>
+        <p><a href="./boss-guide/">Read boss &amp; Necromancer guide →</a></p>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-cold">~500KB Engine</span>
+        <h3>Zero-Dependency WebGL2</h3>
+        <p>No Unity WASM, no Three.js, no external textures or MP3s. Bitwise 4×4 Bayer ordered dithering, 8 procedural GLSL materials, 1-bit 5×7 pixel UI, and synthesized retro SFX boot in milliseconds.</p>
+        <p><a href="./500kb-webgl2-engine/">Read the WebGL2 deep dive →</a></p>
+      </article>
+    </div>
+
+    <h2>Six-Chapter Expedition &amp; Environmental Rules Overview</h2>
+    <p>
+      The main campaign spans <strong>6 chapters (30 handcrafted waves)</strong> with <code>20</code> fortress lives, <code>75%</code> tower sell refunds, and up to <code>+25g</code> flawless life-ratio bonus gold (+4 restored lives) between stages. Clearing Chapter 6 unlocks <strong>Endless Calamity Mode (Wave 31+)</strong>.
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>Cinderkeep v1.4.0 Six-Chapter Campaign Matrix (Exact Balance Values from src/core/balance.js)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Chapter &amp; Realm</th>
+            <th scope="col">Start Gold</th>
+            <th scope="col">HP Scale</th>
+            <th scope="col">Biome Environmental Rule</th>
+            <th scope="col">Wave 5 Chapter Boss</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ch.1 Timberkeep</strong></td>
+            <td class="num">245g</td>
+            <td class="num">1.00×</td>
+            <td>Unblocked enemies sprint at <code>1.12×–1.32×</code> speed; choke-point Garrison trial.</td>
+            <td><strong>Bone Colossus</strong> (<code>2,550 HP</code> · Earthshatter Slam)</td>
+          </tr>
+          <tr>
+            <td><strong>Ch.2 Maplewatch</strong></td>
+            <td class="num">260g</td>
+            <td class="num">1.18×</td>
+            <td><strong>Gale Ambush:</strong> Unblocked sprinting foes gain an extra <code>+20%</code> tailwind speed.</td>
+            <td><strong>Crimson Oni Warlord</strong> (<code>3,400 HP</code> · 2s Iaido Dash)</td>
+          </tr>
+          <tr>
+            <td><strong>Ch.3 Sporefen</strong></td>
+            <td class="num">270g</td>
+            <td class="num">1.34×</td>
+            <td><strong>Living Sporemist:</strong> Regenerates <code>1.4% maxHP/s</code> (suppressed 100% by Bombard Burn).</td>
+            <td><strong>Gloomspore Sovereign</strong> (<code>4,100 HP</code> · 78% Magic Shield)</td>
+          </tr>
+          <tr>
+            <td><strong>Ch.4 Crimson Gorge</strong></td>
+            <td class="num">280g</td>
+            <td class="num">1.50×</td>
+            <td><strong>Canyon Tremors:</strong> Falling boulders stun towers for <code>1.30s</code> every <code>13s</code> (<code>0.35s</code> if Garrison-braced).</td>
+            <td><strong>Sunscar Runic Golem</strong> (<code>5,100 HP</code> · Unstoppable Charge)</td>
+          </tr>
+          <tr>
+            <td><strong>Ch.5 Frosthold</strong></td>
+            <td class="num">290g</td>
+            <td class="num">1.56×</td>
+            <td><strong>Polar Blizzard:</strong> Every <code>15s</code>, unwarmed towers suffer <code>-26%</code> fire rate &amp; <code>1.40s</code> rime freeze.</td>
+            <td><strong>Frostwatch Titan</strong> (<code>4,850 HP</code> · Tap-to-Shatter Ice)</td>
+          </tr>
+          <tr>
+            <td><strong>Ch.6 Cinderwastes</strong></td>
+            <td class="num">300g</td>
+            <td class="num">1.84×</td>
+            <td><strong>Ember Frenzy:</strong> Enemies below <code>40% HP</code> surge to <code>1.28×</code> move &amp; <code>1.25×</code> melee speed.</td>
+            <td><strong>Ashen Magma Lord</strong> (<code>7,600 HP</code> · Molten Awakening)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- COMMUNITY CO-CREATION MONSTER VOTE -->
+    <section id="vote-monster" class="card" style="margin-top:24px;">
+      <span class="badge">Community Co-Creation · v1.5 Endless Lab</span>
+      <h2 style="margin-top:4px;border-bottom:0;padding-bottom:0;">Vote the Next Monster or Bridge Trap</h2>
+      <p style="margin-top:4px;color:var(--dim);">
+        Our v1.4.0 <strong>Shadow Necromancer</strong> (and its 0.22s <em>Soul Collapse</em> backline snipe counter) came straight from player comments. Pick the mechanic we should forge into WebGL2 next:
+      </p>
+      <div id="monster-poll-box">
+        <button type="button" class="poll-opt" data-monster-id="mirror_mimic" data-monster-label="Mirror-Shield Mimic (Reflects Arcane Bolts unless Sundered)">
+          <span><strong>Mirror-Shield Mimic</strong> — Reflects chain lightning until shattered by Siege Bombard splash</span>
+          <span class="poll-pct">32%</span>
+        </button>
+        <button type="button" class="poll-opt" data-monster-id="drawbridge_lever" data-monster-label=" Bridge Portcullis Trap (Manual Cooldown Spike Drop)">
+          <span><strong>Bridge Portcullis Lever Trap</strong> — Spend 40g to slam iron spikes on sprinting Magma Hounds</span>
+          <span class="poll-pct">27%</span>
+        </button>
+        <button type="button" class="poll-opt" data-monster-id="blight_bell" data-monster-label="Blight-Bell Gargoyle Matron (Airborne Silence Aura)">
+          <span><strong>Blight-Bell Gargoyle Matron</strong> — Airborne bell-ringer that dampens tower range until sniped</span>
+          <span class="poll-pct">23%</span>
+        </button>
+        <button type="button" class="poll-opt" data-monster-id="siege_ram" data-monster-label="Clockwork Battering Ram (4-Skeleton Crew Speed Scaling)">
+          <span><strong>Clockwork Battering Ram</strong> — Moves faster per pushing skeleton; pick off the crew to stall it</span>
+          <span class="poll-pct">18%</span>
+        </button>
+        <p id="poll-status-msg" style="font-size:0.86rem;color:var(--ok);margin:8px 0 0;"></p>
+      </div>
+    </section>
+
+    <!-- PLAY MIRRORS & ANDROID APK -->
+    <section id="play-mirrors" style="margin-top:28px;">
+      <h2>Official Mirrors, Offline Android APK &amp; Zero-Telemetry Sandbox</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">Web &amp; Desktop Mirrors</span>
+          <h3>Instant HTML5 &amp; itch.io Build</h3>
+          <p>The live WebGL2 canvas embedded at the top of this page runs the exact 100% offline <code>global</code> HTML5 build with zero external network calls, zero third-party cookies, and instant English/Chinese HUD switching.</p>
+          <p>
+            <a class="px-btn px-btn-amber" href="#game-stage-shell" data-track-click="jump_top_stage">▲ Jump to Live WebGL2 Stage</a>
+            <a class="px-btn" href="https://doghousestudio.itch.io/cinderkeep" rel="noopener" target="_blank" data-track-click="itch_external">itch.io Mirror Page ↗</a>
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-spore">Android Native Package</span>
+          <h3>Standalone 982KB Android APK (v1.4.0)</h3>
+          <p>Prefer fullscreen touch play on mobile? Grab our signed <code>982 KB</code> zero-permission offline WebGL2 Android build (<code>targetSdk 35</code>, 60fps TBDR Retina fast-path) via our official TapTap open playtest page.</p>
+          <p>
+            <a class="px-btn px-btn-amber" href="https://www.taptap.cn/app/1115493" rel="noopener" target="_blank" data-track-click="taptap_apk">Get v1.4.0 Android Playtest (982KB) ↗</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER FAQ -->
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
+
+      <details class="faq-item" open>
+        <summary>Can I play Cinderkeep free online without downloading anything?</summary>
+        <p>Yes! Cinderkeep streams and compiles its entire 3D WebGL2 renderer, 6-chapter campaign, and synthesized WebAudio soundscape in roughly 500KB right inside your browser tab—no installer, no registration, and no external asset waits.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do you defeat the v1.4.0 Bone-Crown Shadow Necromancer?</summary>
+        <p>The Necromancer resists <code>72%</code> of magic damage, summons 3 soul-linked Skeleton Vanguards ahead to block single-target shots, and drops octagonal <em>Shadow Sigils</em> on your Garrison knights. Upgrade a <strong>Ranger Archer Tower to Lv.2+</strong>—it prioritizes the Necromancer over frontline summons, triggering <strong>Soul Collapse</strong> so all linked skeletons disintegrate in <code>0.22s</code>. Read the full <a href="./boss-guide/#necromancer">Necromancer &amp; Boss Counter Guide</a>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How does Early Wave Call bonus gold work?</summary>
+        <p>Clicking the wave banner during the <code>6.5s</code> intermission yields <code>max(15, round(14 + remainingSec × 4.5))</code> gold (up to <code>43g</code>). Calling early during combat when <code>1–4</code> non-boss enemies remain grants <code>24 + 5g × enemiesAlive</code> (up to <code>44g</code>) plus a <code>3.8s</code> <strong>Warhorn Haste (<code>+18%</code> fire rate)</strong> across your fortress. Full math in <a href="./how-to-play/#early-call">How to Play</a>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What does Fortress Sentry Watch ([A]) do?</summary>
+        <p>Pressing <kbd>A</kbd> (or tapping the top <code>SENTRY</code> crest) activates <strong>Fortress Sentry Watch</strong>—a tactical garrison commander that places balanced 4-tower synergies, prioritizes Lv.2 anti-air/necromancer archers, calls safe bonus waves, and shatters Frosthold ice blocks after <code>0.75s</code> while letting you intervene manually anytime.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I stop towers from freezing in Chapter 5 Frosthold?</summary>
+        <p>Place Ranger and Arcane towers within the <code>4.60u</code> <strong>Campfire Warmth</strong> aura of a Siege Bombard Mortar (Lv.1+) or a Lv.2+ Plumed Silver Knight Garrison. Against the Chapter 5 boss <em>Frostwatch Titan</em>, tap any frozen tower directly to shatter its Glacial Freeze prison immediately.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is there an Endless Mode after Chapter 6?</summary>
+        <p>Clearing Wave 30 in Cinderwastes unlocks <strong>Endless Calamity Mode (Wave 31+)</strong>, starting you with <code>1,750g</code>, rotating biomes every 5 waves while preserving your entire fortress, spawning dual bosses every 5th wave, stacking up to 3 Calamity Mutators, and unlocking infinite <strong>Pinnacle Overclock</strong> upgrades on Lv.4 Awakened towers.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-ftr">
+    <div class="wrap">
+      <nav class="ftr-links" aria-label="Footer">
+        <a href="./">Play Cinderkeep</a>
+        <a href="./how-to-play/">Strategy &amp; Early-Call Math</a>
+        <a href="./towers-and-synergies/">Tower Lv.1–4 Tables</a>
+        <a href="./boss-guide/">Boss &amp; Necromancer Guide</a>
+        <a href="./500kb-webgl2-engine/">500KB Raw WebGL2 Architecture</a>
+      </nav>
+      <p style="margin:0;color:var(--dim);font-size:0.82rem;">
+        © 2026 <strong>Doghouse Studio</strong> · Cinderkeep v1.4.0 · Handcrafted in Zero-Dependency WebGL2 &amp; Procedural WebAudio.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./assets/growth-tracker.js" defer></script>
+  <script src="./assets/stage-shell.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Play Cinderkeep — Isometric Tower Defense Mechanics</title>
+  <meta name="description" content="Master Cinderkeep isometric tower defense strategy: wave early-call gold formulas, 6x6 terrain wave-flipping mechanics, Garrison anti-sprint &amp; warmth auras.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090B11">
+  <link rel="canonical" href="https://jojotechs.github.io/cinderkeep/how-to-play/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cinderkeep">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Play Cinderkeep — Strategy, Early-Call Gold &amp; Terrain Mechanics">
+  <meta property="og:description" content="Exact economy formulas, 6x6 wave-flipping biome rules, choke-point sprint breaking, Garrison Brace stun resistance, and Campfire Warmth placement.">
+  <meta property="og:url" content="https://jojotechs.github.io/cinderkeep/how-to-play/">
+  <meta property="og:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Play Cinderkeep — Isometric Tower Defense Strategy Guide">
+  <meta name="twitter:description" content="Learn early-call gold rush math (+44g + 18% Warhorn Haste), 6x6 terrain wave-flipping rules, and Campfire Warmth positioning.">
+  <meta name="twitter:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Cinderkeep", "item": "https://jojotechs.github.io/cinderkeep/" },
+          { "@type": "ListItem", "position": 2, "name": "How to Play & Strategy Mechanics", "item": "https://jojotechs.github.io/cinderkeep/how-to-play/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Master Cinderkeep Isometric Tower Defense Economy & Positioning",
+        "description": "Step-by-step tactical guide covering choke-point sprint breaking, wave early-call gold formulas, Garrison Brace stun reduction, and Campfire Warmth blizzards.",
+        "totalTime": "PT5M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Anchor the Bend with a Bastion Garrison",
+            "text": "Build a Bastion Garrison (80g) on an inner bend stone pad so its three Militia Footmen intercept incoming packs, breaking enemy Sprint multipliers (1.12x to 1.32x) and clustering targets for splash damage."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Overlap 4.60u Brace and Campfire Warmth Rings",
+            "text": "Place Ranger Archer and Arcane Obelisk towers inside the 4.60-unit support radius of your Garrison and Siege Bombard Mortar to cut Canyon rockfall stuns from 1.30s to 0.35s and immunize towers against Frosthold blizzards."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Snowball Gold with In-Combat Early Wave Calls",
+            "text": "Tap the top wave banner or press Space when 1 to 4 non-boss stragglers remain to earn 24 + 5g per living enemy (up to 44g) plus a 3.8-second +18% Warhorn Haste fire-rate surge."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Adapt to 6x6 Wave-Flipping Biome Transitions",
+            "text": "Prioritize Bombard Burn anti-heal in Sporefen, double Garrison Brace coverage in Crimson Gorge, and Lv.2+ Ranger backline sniping against Shadow Necromancers and Cindercore Wardens."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-hdr">
+    <div class="wrap hdr-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" width="22" height="22" alt="Cinderkeep crest">
+        <span>CINDERKEEP</span>
+        <span class="brand-sub">Tactical Codex</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-cta" href="../">▶ Play Now</a>
+        <a href="../how-to-play/" aria-current="page">How to Play</a>
+        <a href="../towers-and-synergies/">Towers &amp; Stats</a>
+        <a href="../boss-guide/">Boss Guide</a>
+        <a href="../500kb-webgl2-engine/">500KB Engine</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Cinderkeep</a></li>
+        <li>How to Play &amp; Strategy Mechanics</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>How to Play Cinderkeep: Isometric Tower Defense Strategy &amp; Mechanics</h1>
+      <p class="lead">
+        Beneath its cozy 3D dithered pixel miniature aesthetic, <strong>Cinderkeep v1.4.0</strong> runs a deterministic tactical simulation where positioning radii, enemy sprint states, and wave-call timing decide whether your citadel holds or crumbles. Every formula below is pulled directly from <code>src/core/balance.js</code> and <code>src/core/sim.js</code>.
+      </p>
+
+      <div class="play-banner">
+        <div>
+          <strong>Test these tactics live in 1 second:</strong> Cinderkeep runs directly in your browser tab (~500KB, zero install).
+        </div>
+        <a class="px-btn px-btn-amber" href="../">▶ Launch Instant-Play Fortress</a>
+      </div>
+
+      <h2 id="wave-flipping">1. Terrain Wave-Flipping Mechanics (The 6×6 Floating Diorama)</h2>
+      <p>
+        The battlefield is a <code>15.0 × 15.0</code> world-unit floating island subdivided into a <strong><code>6×6</code> grid of 36 animated stone columns</strong> (each spanning <code>2.5 × 2.5u</code>). Whenever you defeat a Chapter Wave 5 Boss—or every 5 waves in Endless Calamity Mode—a vertex-shader ripple sweeps diagonally across all 36 columns (<code>2.2s</code> transition hold), flipping terrain elevation, road geometry, stone pad coordinates, and environmental combat modifiers:
+      </p>
+      <ul>
+        <li><strong>Campaign Expeditions (Chapters 1–6):</strong> Each chapter resets your pad layout with escalating war-chest gold (<code>245g → 300g</code>), restores <code>+4</code> fortress lives (up to <code>20</code> max), and awards up to <strong><code>+25g</code> Flawless Life-Ratio Bonus</strong> (<code>round((currentLives / 20) × 25)</code> from Chapter 2 onward).</li>
+        <li><strong>Endless Calamity Rotations (Wave 31+):</strong> Every 5 waves, the 36 columns wave-flip into the next biome while <strong>preserving all built Lv.4 Awakened &amp; Overclocked towers</strong>, granting <code>220g + up to 60g life bonus</code> supply gold and restoring <code>+4</code> lives!</li>
+      </ul>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>Environmental Hazard Mechanics Across All 6 Diorama Biomes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Biome</th>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Exact Mechanical Effect</th>
+              <th scope="col">Optimal Counterplay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ch.1 Timberkeep</strong></td>
+              <td><code>forest_ambush</code></td>
+              <td>Baseline sprint multiplier active (<code>1.12×–1.32×</code> speed while unengaged).</td>
+              <td>Place 1 Garrison at the first road bend to strip sprint immediately.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.2 Maplewatch</strong></td>
+              <td><code>maple_tailwind</code></td>
+              <td>Unblocked sprinting units multiply speed by an additional <strong><code>1.20×</code></strong> (Magma Hounds hit <code>2.34 u/s</code>!).</td>
+              <td>Forward-deploy Garrison + Arcane Obelisk chain-slow near the rift portal.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.3 Sporefen</strong></td>
+              <td><code>mire_sporemist</code></td>
+              <td>All enemies regenerate <code>1.4% maxHP/s</code> (<code>7.5 HP/s</code> cap; bosses <code>0.35%/s</code> up to <code>12 HP/s</code>).</td>
+              <td>Siege Bombard <strong>Burn DoT</strong> suppresses 100% of spore &amp; priest healing.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.4 Crimson Gorge</strong></td>
+              <td><code>mesa_tremor</code></td>
+              <td>Every <code>13.0s</code>, canyon rockfalls stun 1–2 towers for <strong><code>1.30s</code></strong>.</td>
+              <td>Build DPS towers within <code>4.60u</code> of a Garrison—<strong>Garrison Brace</strong> cuts stun to <code>0.35s</code>!</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.5 Frosthold</strong></td>
+              <td><code>snow_blizzard</code></td>
+              <td>Every <code>15.0s</code> (for <code>3.8s</code>), unwarmed towers fire at <code>0.74×</code> speed and freeze for <code>1.40s</code> from Wave 3+.</td>
+              <td>Keep towers inside the <code>4.60u</code> <strong>Campfire Warmth</strong> ring of Bombard or Lv.2+ Garrison.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.6 Cinderwastes</strong></td>
+              <td><code>volcano_frenzy</code></td>
+              <td>Enemies below <code>40% HP</code> trigger Ember Frenzy: <strong><code>1.28×</code> move speed &amp; <code>1.25×</code> melee damage</strong>.</td>
+              <td>Concentrate Lv.4 Twin-Bolt Ranger + Arcane burst on the back half of the kill-zone.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="early-call">2. Wave Early-Call Gold Formula &amp; Warhorn Haste Snowballing</h2>
+      <p>
+        High-level Cinderkeep runs are won through aggressive <strong>Early Wave Calling</strong> (tapping the top-center wave banner or pressing <kbd>Space</kbd> whenever its amber border glows). There are two distinct bounty states in <code>evaluateEarlyCallState()</code>:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">Window A · Intermission Call</span>
+          <h3>Between Waves (6.5s Countdown)</h3>
+          <p>When all enemies are cleared and more than <code>0.3s</code> remains on the <code>6.5s</code> intermission timer:</p>
+          <pre><code>Bonus Gold = max(15, round(14 + remainingSec × 4.5))</code></pre>
+          <p>Calling immediately at <code>6.4s</code> remaining banks <strong><code>43g</code></strong> of pure extra interest.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-spore">Window B · In-Combat Straggler Call</span>
+          <h3>1–4 Non-Boss Enemies Remaining</h3>
+          <p>As soon as the current wave's spawn queue empties and <code>1 to 4</code> non-boss enemies remain alive:</p>
+          <pre><code>Bonus Gold = 24 + (enemiesAlive × 5)   // 29g to 44g!</code></pre>
+          <p>Better yet, calling in-combat <strong>immediately settles the current wave's Clear Bonus</strong> (<code>42g–116g</code>), letting you afford a key Lv.3/Lv.4 tower upgrade mid-fight!</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Hidden Multiplier — Warhorn Haste (<code>3.8s</code>):</strong> Every early call that awards bonus gold also blows the Fortress Warhorn, granting <strong><code>+18%</code> attack &amp; reload speed (<code>×1.18</code>)</strong> for <code>3.8 seconds</code>. Calling right as heavy Shieldguards enter your Bombard + Ranger crossfire turns economic greed into a lethal DPS spike. Selling any tower refunds a generous <strong><code>75%</code></strong> of total invested gold, so never hesitate to reposition!
+      </div>
+
+      <h2 id="garrison-blocking">3. Garrison Rally Blocking, Sprint-Break &amp; Brace Aura</h2>
+      <p>
+        Nearly every ground monster in Cinderkeep spawns with an active <strong>Sprint</strong> multiplier: <code>Magma Hounds (1.32×)</code>, <code>Bulwark Shieldguards (1.28×)</code>, <code>Skeleton Footmen (1.25×)</code>, and <code>Cindercore Wardens (1.24×)</code>. Until a melee soldier physically engages them—or an Lv.2+ Arcane Obelisk zaps them—they race down the road.
+      </p>
+      <ul>
+        <li><strong>3-Knight Choke-Point Geometry:</strong> A single <code>80g</code> Bastion Garrison deploys <strong>3 soldiers</strong> (`2.85u → 3.50u` rally range). Positioning one Garrison inside a U-turn bend lets its trio strip Sprint from an entire column while clustering 6–10 foes inside a single <code>1.42u–2.05u</code> Siege Bombard splash circle.</li>
+        <li><strong>Garrison Brace Aura (<code>4.60u</code>):</strong> Every Bastion Garrison (even at Lv.1!) radiates a <code>4.60u</code> structural brace aura. Neighbouring towers inside that radius reduce <em>Crag Boulder-Hurler</em> (`1.45s` stun) and <em>Crimson Gorge</em> rockfall (`1.30s` stun) durations by over 73% (down to <code>0.35s</code>).</li>
+      </ul>
+
+      <h2 id="warmth-aura">4. Campfire Warmth Aura &amp; Interactive Ice-Shattering</h2>
+      <p>
+        In Chapter 5 <strong>Frosthold</strong> (and Endless waves carrying the <em>Permafrost Gale</em> mutator), isolated towers lose <code>26%</code> fire rate during blizzards and suffer a <code>1.40s</code> rime freeze stun. Two structures radiate a <strong><code>4.60u</code> Campfire Warmth</strong> ring:
+      </p>
+      <ol>
+        <li><strong>Siege Bombard Mortar (Lv.1 Bronze Mortar, <code>120g</code>):</strong> Immediately warms all pads within <code>4.60u</code> while shattering all 6 layers of <em>Glacier Prismguard</em> ice shields in a single shell!</li>
+        <li><strong>Bastion Garrison upgraded to Lv.2+ (Plumed Silver Knight, <code>80g + 75g = 155g</code>):</strong> Unlocks a permanent campfire brazier that warms nearby Ranger &amp; Arcane towers.</li>
+      </ol>
+      <p>
+        When fighting the Chapter 5 Boss <strong>Frostwatch Titan</strong>, watch for its <em>Glacial Freeze</em> telegraph (`9.4s` cooldown), which encases 1–2 towers in solid ice for `4.5s`. <strong>Click or tap the frozen tower directly</strong> to shatter the ice crystal immediately and restore 100% DPS uptime!
+      </p>
+
+      <h2 id="controls">5. Desktop Hotkeys, Camera Orbit &amp; Fortress Sentry Watch</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Complete Cinderkeep Desktop &amp; Mobile Controls</caption>
+          <thead>
+            <tr>
+              <th scope="col">Input / Gesture</th>
+              <th scope="col">Action</th>
+              <th scope="col">Tactical Tip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd>Click</kbd> / <kbd>Tap</kbd> Stone Pad</td>
+              <td>Open radial build / upgrade / sell ring</td>
+              <td>Hovering previews exact range &amp; <code>4.60u</code> Warmth/Brace links.</td>
+            </tr>
+            <tr>
+              <td>Keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td>
+              <td>Quick-build Ranger / Bombard / Arcane / Garrison</td>
+              <td>Rapidly construct mid-wave right after an Early Call payout.</td>
+            </tr>
+            <tr>
+              <td><kbd>Space</kbd> or Top Wave Banner</td>
+              <td>Call Next Wave Early</td>
+              <td>Watch for the golden banner highlight when ≤4 enemies remain.</td>
+            </tr>
+            <tr>
+              <td>Key <kbd>A</kbd> or <code>SENTRY</code> Badge</td>
+              <td>Toggle <strong>Fortress Sentry Watch</strong></td>
+              <td>Delegates routine pad upgrades &amp; 0.75s ice-shattering while you micro.</td>
+            </tr>
+            <tr>
+              <td>Wheel / Pinch + Drag</td>
+              <td>3D Diorama Zoom &amp; Orbit</td>
+              <td>Zoom in <code>1.6×</code> to inspect pixel knights or pull back for wide framing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <a class="card" href="../towers-and-synergies/" style="text-decoration:none;">
+          <span class="badge">Next Chapter</span>
+          <h3>Towers &amp; Synergies →</h3>
+          <p>Full Lv.1–Lv.4 Awakening DPS tables, armor sunder math, and 4 Garrison soldier evolutions.</p>
+        </a>
+        <a class="card" href="../boss-guide/" style="text-decoration:none;">
+          <span class="badge badge-red">Counter Guide</span>
+          <h3>6 Bosses &amp; Necromancer →</h3>
+          <p>Beat Crimson Oni Warlord's 2s dash, Shadow Sigils, and Endless dual-boss waves.</p>
+        </a>
+        <a class="card" href="../500kb-webgl2-engine/" style="text-decoration:none;">
+          <span class="badge badge-cold">Under the Hood</span>
+          <h3>500KB WebGL2 Engine →</h3>
+          <p>How our 4×4 Bayer dithering shader &amp; 36-column diorama run with zero dependencies.</p>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-ftr">
+    <div class="wrap">
+      <nav class="ftr-links" aria-label="Footer">
+        <a href="../">Play Cinderkeep</a>
+        <a href="../how-to-play/">Strategy &amp; Early-Call Math</a>
+        <a href="../towers-and-synergies/">Tower Lv.1–4 Tables</a>
+        <a href="../boss-guide/">Boss &amp; Necromancer Guide</a>
+        <a href="../500kb-webgl2-engine/">500KB Raw WebGL2 Architecture</a>
+      </nav>
+      <p style="margin:0;color:var(--dim);font-size:0.82rem;">
+        © 2026 <strong>Doghouse Studio</strong> · Cinderkeep v1.4.0 · Verified Combat Mechanics Reference.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/growth-tracker.js" defer></script>
+</body>
+</html>

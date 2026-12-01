@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How We Built a ~500KB 3D WebGL2 Dithered Tower Defense Game</title>
+  <meta name="description" content="Engineering deep dive: building Cinderkeep in ~500KB of zero-dependency raw WebGL2, bitwise 4x4 Bayer dithering GLSL, 36-column wave flips &amp; WebAudio SFX.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090B11">
+  <link rel="canonical" href="https://jojotechs.github.io/cinderkeep/500kb-webgl2-engine/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cinderkeep">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How We Built a ~500KB Zero-Dependency 3D Dithered Tower Defense in Raw WebGL2">
+  <meta property="og:description" content="No Three.js, no Unity WASM, no PNG textures, no MP3s: bitwise 4x4 Bayer dithering, 6x6 wave-flipping diorama columns, 1-bit 5x7 UI, and WebAudio synthesis.">
+  <meta property="og:url" content="https://jojotechs.github.io/cinderkeep/500kb-webgl2-engine/">
+  <meta property="og:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How We Built a ~500KB Zero-Dependency 3D WebGL2 Tower Defense">
+  <meta name="twitter:description" content="Bitwise 4x4 Bayer dithering GLSL, Mobile TBDR 1-tap Retina compositing (-91% SFU cost), 36-column wave flips, and 340-line WebAudio SFX.">
+  <meta name="twitter:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Cinderkeep", "item": "https://jojotechs.github.io/cinderkeep/" },
+          { "@type": "ListItem", "position": 2, "name": "500KB Raw WebGL2 Engine Deep Dive", "item": "https://jojotechs.github.io/cinderkeep/500kb-webgl2-engine/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "How We Built a ~500KB Zero-Dependency 3D Retro Dithered Tower Defense in Raw WebGL2 & Procedural WebAudio",
+        "description": "Architectural breakdown of Cinderkeep's custom ES2017 WebGL2 engine: bitwise 4x4 Bayer ordered dithering, TBDR-friendly mobile tonemapping, 6x6 column wave-flipping geometry, 1-bit 5x7 bitmap UI, and procedural WebAudio synthesis.",
+        "proficiencyLevel": "Expert",
+        "dependencies": "WebGL2, GLSL ES 3.00, WebAudio API, ES2017",
+        "author": { "@type": "Organization", "name": "Doghouse Studio" },
+        "publisher": { "@type": "Organization", "name": "Doghouse Studio" },
+        "image": "https://jojotechs.github.io/cinderkeep/assets/og-cover.png",
+        "mainEntityOfPage": "https://jojotechs.github.io/cinderkeep/500kb-webgl2-engine/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-hdr">
+    <div class="wrap hdr-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" width="22" height="22" alt="Cinderkeep crest">
+        <span>CINDERKEEP</span>
+        <span class="brand-sub">Engineering Notes</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-cta" href="../">▶ Play Live Build</a>
+        <a href="../how-to-play/">How to Play</a>
+        <a href="../towers-and-synergies/">Towers &amp; Stats</a>
+        <a href="../boss-guide/">Boss Guide</a>
+        <a href="../500kb-webgl2-engine/" aria-current="page">500KB Engine</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Cinderkeep</a></li>
+        <li>500KB Raw WebGL2 &amp; Procedural WebAudio Architecture</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>How We Built a ~500KB Zero-Dependency 3D Retro Dithered Tower Defense in Raw WebGL2 &amp; Procedural WebAudio</h1>
+      <p class="lead">
+        Most web games in 2026 ship a 12MB–35MB WASM engine runtime plus megabytes of compressed PNG atlases and OGG stems—losing half their curious clicks to a loading progress bar. When we started <strong>Cinderkeep</strong> at <strong>Doghouse Studio</strong>, we set an uncompromising constraint: <strong>zero runtime dependencies, zero external image/audio files, and sub-second cold boot on both desktop browsers and mid-range mobile GPUs</strong>.
+      </p>
+
+      <div class="play-banner">
+        <div>
+          <strong>Inspect the live WebGL2 canvas first:</strong> The entire 6-chapter game boots right on our homepage (~195KB zipped, zero external network calls).
+        </div>
+        <a class="px-btn px-btn-amber" href="../">▶ Run the ~500KB WebGL2 Build</a>
+      </div>
+
+      <h2>1. Where Every Kilobyte Goes (Zero Engines, Zero Assets)</h2>
+      <p>
+        Instead of pulling in Three.js (~600KB minified before game code) or Unity WebGL, the entire game is written against raw <code>WebGL2RenderingContext</code> (GLSL ES 3.00) and <code>AudioContext</code> in clean, zero-DOM <code>ES2017</code> modules that compile into a single ~560KB bundle (~195KB Deflate/Brotli over the wire):
+      </p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>Cinderkeep v1.4.0 Clean-Room Module Breakdown</caption>
+          <thead>
+            <tr>
+              <th scope="col">Core Module</th>
+              <th scope="col">Raw Source</th>
+              <th scope="col">Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>src/core/engine.js</code></td>
+              <td class="num">~152 KB</td>
+              <td>Column-major <code>mat4</code> math, instanced mesh batching, <code>DEPTH_COMPONENT24</code> shadow pass, 8 procedural GLSL materials, ACES + 4×4 Bayer composite.</td>
+            </tr>
+            <tr>
+              <td><code>src/core/world.js</code></td>
+              <td class="num">~157 KB</td>
+              <td><code>48×48</code> heightfield partitioned into <code>6×6 = 36</code> animated diorama column chunks, bridges, ruins, waterfalls, icicles, and lava rivers.</td>
+            </tr>
+            <tr>
+              <td><code>src/core/entities3d.js</code></td>
+              <td class="num">~217 KB</td>
+              <td>Procedural bevel-box/cylinder/cone mesh builders for 16 tower evolutions, 4 knight tiers, 13 monsters, and 6 animated bosses.</td>
+            </tr>
+            <tr>
+              <td><code>src/core/sim.js</code> + <code>balance.js</code></td>
+              <td class="num">~362 KB</td>
+              <td>Deterministic combat loop, road spline pathing, boss tenacity state machine, early-call economy, and 30 campaign + Endless wave generators.</td>
+            </tr>
+            <tr>
+              <td><code>src/core/sfx.js</code> + <code>hud2d.js</code></td>
+              <td class="num">~12 KB + HUD</td>
+              <td>Zero-asset WebAudio synthesizer + integer-grid <code>5×7</code> 1-bit pixel font and palette-indexed <code>8×8..13×13</code> sprite stamper.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Because <code>src/core/*</code> touches <strong>zero DOM APIs</strong>, the exact same simulation and renderer powers our desktop/mobile web build, a standalone 982KB Android WebView APK, and strict zero-DOM mini-game sandboxes that expose only a single hardware canvas.
+      </p>
+
+      <h2>2. Bitwise 4×4 Bayer Ordered Dithering &amp; Anti-Shimmer Upscaling</h2>
+      <p>
+        Naively pixelating a 3D scene by rendering to a low-resolution FBO and blitting with <code>gl.NEAREST</code> creates two infamous artifacts when the camera orbits or columns ripple: <strong>sub-texel edge crawling</strong> and <strong>muddy dark-void banding</strong>. We solved both inside <code>COMPOSITE_FS</code>:
+      </p>
+      <pre><code>// Zero-LUT bitwise 4x4 Bayer threshold in GLSL ES 3.00 (engine.js)
+float bayer4x4(ivec2 p) {
+  int x = p.x &amp; 3, y = p.y &amp; 3;
+  int x0 = x &amp; 1, x1 = (x &gt;&gt; 1) &amp; 1;
+  int y0 = y &amp; 1, y1 = (y &gt;&gt; 1) &amp; 1;
+  int v = (((x0 ^ y0) &lt;&lt; 3) | (y0 &lt;&lt; 2) | ((x1 ^ y1) &lt;&lt; 1) | y1);
+  return (float(v) + 0.5) / 16.0;
+}
+
+// Sharp texel-interior sampling with 1-physical-pixel seam antialiasing
+vec2 sharpPixelUv(vec2 uv, vec2 texSize, vec2 outSize) {
+  vec2 pix = uv * texSize;
+  vec2 scale = max(outSize / texSize, vec2(1.0)) * 1.55;
+  vec2 fl = floor(pix), fr = fract(pix);
+  vec2 aa = clamp(fr * scale, 0.0, 0.5) + clamp((fr - 1.0) * scale + 0.5, 0.0, 0.5);
+  return (fl + aa) / texSize;
+}</code></pre>
+      <ul>
+        <li><strong>Luma-Gated Void Masking:</strong> Full-strength Bayer quantization across a dark `#090B11` abyss creates distracting checkerboard speckle. Computing a `smoothstep(0.012, 0.048, luma)` mask attenuates dither amplitude to `22%` in deep shadow voids while preserving crisp 27-to-56-level retro palette steps across lit masonry, torches, and foliage.</li>
+        <li><strong>Mobile TBDR Fast Path (<code>-91%</code> SFU Cost):</strong> On high-DPI mobile screens (~2.59M Retina pixels), running ACES filmic tonemapping, `pow(col, 1.0/2.2)`, and multi-pass floating-point bloom at native resolution burns battery and bandwidth. On mobile tile-based deferred GPUs (`uMobileDirect == 1`), we fold bloom-lift, ACES, and gamma 2.2 directly into the low-res scene pass (~220k diorama texels into an AFBC-compressed `RGBA8` target—<strong>zero float FBOs</strong>!) and composite to screen in a single `sharpPixelUv` pass.</li>
+      </ul>
+
+      <h2>3. Procedural 6×6 Column Wave-Flipping &amp; 8 Analytical Materials</h2>
+      <p>
+        To give stage transitions the tactile feel of mechanical tabletop blocks turning like pages, <code>world.js</code> subdivides the <code>15.0 × 15.0u</code> island (`48×48` heightfield cells) into <strong><code>6×6 = 36</code> independent column chunks</strong> (`ChunkGridBuilder`, `2.5 × 2.5u` each). Every static stone block, bridge timber, pine tree, glowing mushroom, or hanging snow icicle is baked relative to its column's `(cx, 0, cz)` pivot.
+      </p>
+      <p>
+        During a chapter transition, the CPU uploads a compact `uniform vec4 uChunkWave[36]` array—driving diagonal phase-delayed vertical drop, scale-bounce, and biome swap entirely in the vertex shader (`SCENE_VS` and `SHADOW_VS`) with <strong>zero dynamic vertex buffer re-uploads</strong>!
+      </p>
+      <p>
+        Instead of UV-mapped PNG textures, `SCENE_FS` shades <strong>8 analytical 3D material IDs</strong> (`mId 0..8`) using world/local-space procedural noise and analytical height derivatives (`noised3` / `fbmd3Cal`) for bump-mapped normals:
+      </p>
+      <ol>
+        <li><strong>Voronoi Cobblestone Roads:</strong> 2-tap heightfield perturbation for beveled stone curb &amp; mortar seams.</li>
+        <li><strong>Stratified Cliff Stone &amp; Fluted Masonry:</strong> Layered FBM strata cracks with `0.015` normal-offset shadow bias to eliminate acne while keeping tight contact shadows (`4-tap` rotated grid PCF on mobile, `3×3` PCF on desktop).</li>
+        <li><strong>Weathered Wood Planks &amp; Forged Plate Armor:</strong> Procedural plank-index variation (`mId == 4`) and high-metallic Blinn-Phong specular (`mId == 5`) that lets Lv.3 Golden Paladins gleam under dynamic point lights (up to `48` simultaneous culled point lights for arrows, fireballs, arcane chains, and torches!).</li>
+        <li><strong>Zero-Loop Gradient Canopy Foliage &amp; Animated Liquids:</strong> Single-pass `voronoi2Grad` foliage tufts with subsurface backscatter (`dot(-N, Lkey)`), plus flowing water, Voronoi ice floes, and self-lit magma fissures.</li>
+      </ol>
+
+      <h2>4. 1-Bit 5×7 Pixel Typography &amp; 340-Line WebAudio Synthesizer</h2>
+      <p>
+        Nothing breaks a retro pixel aesthetic faster than blurry anti-aliased TrueType UI overlays or silent combat waiting on MP3 network fetches:
+      </p>
+      <ul>
+        <li><strong>Integer-Grid Pixel HUD:</strong> Our Canvas HUD (`hud2d.js`) renders stepped notched borders (`zero border-radius`, `zero radial gradients`, `imageSmoothingEnabled = false`), `8×8` to `13×13` palette-indexed pixel icons, and a crisp `5×7` 1-bit ASCII bitmap stamper so numbers and badges align 1:1 with the dithered 3D viewport.</li>
+        <li><strong>340-Line Procedural Retro SFX (`src/core/sfx.js`):</strong> Every combat cue is synthesized live on `AudioContext` using oscillators and a single 0.5-second white-noise buffer:
+          <ul>
+            <li><em>Ranger Bow Twang:</em> `triangle` oscillator sweeping `640Hz → 190Hz` exponentially over `75ms`.</li>
+            <li><em>Siege Bombard Boom:</em> White noise routed through a `BiquadFilter` (`lowpass`, `420Hz → 65Hz` over `280ms`).</li>
+            <li><em>Arcane Obelisk Zap:</em> `sawtooth` sweep `980Hz → 260Hz` in `130ms`.</li>
+            <li><em>Tower Build &amp; Upgrade Chime:</em> Staggered `square`-wave `[330, 440, 660] Hz` triad arpeggio.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="play-banner" style="margin-top:28px;">
+        <div>
+          <strong>See the bitwise Bayer shader, 36-column wave flip &amp; WebAudio synth in action:</strong><br>
+          <span style="color:var(--dim);font-size:0.9rem;">Click straight into Wave 1 on our homepage—or append <code>?growth_debug=1</code> to inspect our live telemetry event bus!</span>
+        </div>
+        <a class="px-btn px-btn-amber" href="../">▶ Play Cinderkeep in Browser (~500KB)</a>
+      </div>
+
+      <div class="grid-3">
+        <a class="card" href="../how-to-play/" style="text-decoration:none;">
+          <span class="badge">Game Design</span>
+          <h3>Mechanics &amp; Economy Math →</h3>
+          <p>How Early-Call Gold Rush (+44g + 18% Warhorn Haste) &amp; 4.6u Warmth/Brace rings create spatial tension.</p>
+        </a>
+        <a class="card" href="../towers-and-synergies/" style="text-decoration:none;">
+          <span class="badge badge-spore">Combat Math</span>
+          <h3>Lv.1–4 Tower Stat Tables →</h3>
+          <p>Full numerical progression for Ranger, Bombard, Arcane, and 4 Garrison knight evolutions.</p>
+        </a>
+        <a class="card" href="../boss-guide/" style="text-decoration:none;">
+          <span class="badge badge-red">Anti-Cheese Systems</span>
+          <h3>Boss Tenacity &amp; Necromancer →</h3>
+          <p>Why pure barracks or pure slow-towers fail against our 6 asymmetric bosses &amp; Soul-Link summons.</p>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-ftr">
+    <div class="wrap">
+      <nav class="ftr-links" aria-label="Footer">
+        <a href="../">Play Cinderkeep</a>
+        <a href="../how-to-play/">Strategy &amp; Early-Call Math</a>
+        <a href="../towers-and-synergies/">Tower Lv.1–4 Tables</a>
+        <a href="../boss-guide/">Boss &amp; Necromancer Guide</a>
+        <a href="../500kb-webgl2-engine/">500KB Raw WebGL2 Architecture</a>
+      </nav>
+      <p style="margin:0;color:var(--dim);font-size:0.82rem;">
+        © 2026 <strong>Doghouse Studio</strong> · Cinderkeep v1.4.0 · Built with Raw WebGL2 &amp; Procedural WebAudio.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/growth-tracker.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinderkeep Towers &amp; Synergies — Lv.1–4 Stats &amp; DPS Tables</title>
+  <meta name="description" content="Complete Cinderkeep tower stats tables from Lv.1 to Lv.4 Awakening: Ranger Crossbow, Siege Bombard, Arcane Obelisk, 4 Garrison tiers, and synergy builds.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090B11">
+  <link rel="canonical" href="https://jojotechs.github.io/cinderkeep/towers-and-synergies/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cinderkeep">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cinderkeep Tower Stats &amp; Synergies — Complete Lv.1–4 Awakening Tables">
+  <meta property="og:description" content="Exact gold costs, reload intervals, armor penetration, sunder values, chain lightning amps, and Garrison knight armor tiers from balance.js.">
+  <meta property="og:url" content="https://jojotechs.github.io/cinderkeep/towers-and-synergies/">
+  <meta property="og:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cinderkeep Towers &amp; Synergies — Lv.1–4 Stats &amp; DPS Tables">
+  <meta name="twitter:description" content="Every Cinderkeep v1.4.0 tower and Garrison knight stat table, multiplicative debuff math, and Endless Pinnacle Overclock costs.">
+  <meta name="twitter:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Cinderkeep", "item": "https://jojotechs.github.io/cinderkeep/" },
+          { "@type": "ListItem", "position": 2, "name": "Towers & Synergies", "item": "https://jojotechs.github.io/cinderkeep/towers-and-synergies/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Cinderkeep Towers & Synergies: Complete Lv.1–Lv.4 Awakening Stats & Build Guide",
+        "description": "Authoritative numerical breakdown of all four Cinderkeep tower classes, four Garrison soldier tiers, monster armor/resistance counters, and multiplicative debuff synergies.",
+        "author": { "@type": "Organization", "name": "Doghouse Studio" },
+        "publisher": { "@type": "Organization", "name": "Doghouse Studio" },
+        "image": "https://jojotechs.github.io/cinderkeep/assets/og-cover.png",
+        "mainEntityOfPage": "https://jojotechs.github.io/cinderkeep/towers-and-synergies/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which tower has the highest single-target DPS in Cinderkeep?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At Lv.4 Awakening (520g total invested), the Hawkeye Twin-Bolt Crossbow fires a 2-bolt volley of 74 damage every 0.37 seconds (400.0 base DPS), rising to 512.0 DPS with its +28% Hunter's Precision bonus against airborne, light-armored, sundered, or Cinder Core targets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you counter 80% Armor Bulwark Shieldguards and 82% Arrow Deflection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hit Bulwark Shieldguards with a Siege Bombard Mortar first. Its Sunder debuff (-36% to -48% armor for up to 4.0s) breaks shield deflection and flags the target as sundered, unlocking +28% Hunter's Precision damage for nearby Ranger towers while Arcane Obelisks bypass armor completely."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Endless Pinnacle Overclocking scale on Lv.4 towers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Endless Calamity Mode (Wave 31+), any Lv.4 Awakened tower can purchase unlimited Overclock ranks starting at 240g (scaling by 1.40x per rank, rounded to 10g). Each rank grants +12% damage and +3% fire rate (capped at 1.55x speed)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-hdr">
+    <div class="wrap hdr-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" width="22" height="22" alt="Cinderkeep crest">
+        <span>CINDERKEEP</span>
+        <span class="brand-sub">Tower Armory</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-cta" href="../">▶ Play Now</a>
+        <a href="../how-to-play/">How to Play</a>
+        <a href="../towers-and-synergies/" aria-current="page">Towers &amp; Stats</a>
+        <a href="../boss-guide/">Boss Guide</a>
+        <a href="../500kb-webgl2-engine/">500KB Engine</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Cinderkeep</a></li>
+        <li>Towers &amp; Synergies (Lv.1–Lv.4 Stats)</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>Cinderkeep Towers &amp; Synergies: Complete Lv.1–Lv.4 Stats &amp; Build Guide</h1>
+      <p class="lead">
+        Every defense pad in <strong>Cinderkeep v1.4.0</strong> supports four specialized tower archetypes, each evolving across four tiers up to a signature <strong>Lv.4 Awakening</strong>. Because enemy squads combine <code>82%</code> magic-resistant flyers, <code>80%</code> armor arrow-deflecting shieldguards, and soul-linked Necromancer vanguards, victory hinges on stacking multiplicative cross-tower debuffs.
+      </p>
+
+      <div class="play-banner">
+        <div>
+          <strong>Try every Lv.4 Awakening combo right now:</strong> Zero install, instant browser play with 75% tower sell refunds.
+        </div>
+        <a class="px-btn px-btn-amber" href="../">▶ Play Cinderkeep Free Online</a>
+      </div>
+
+      <h2>1. Master Comparison of All 4 Tower Classes</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Cinderkeep v1.4.0 Core Tower Class Overview</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tower Class</th>
+              <th scope="col">Key</th>
+              <th scope="col">Lv.1 Cost</th>
+              <th scope="col">Lv.4 Total</th>
+              <th scope="col">Targets</th>
+              <th scope="col">Core Combat Role &amp; Signature Mechanic</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ranger Archer Tower</strong></td>
+              <td><kbd>1</kbd></td>
+              <td class="num">75g</td>
+              <td class="num">520g</td>
+              <td>Ground &amp; Air</td>
+              <td><strong>Hunter's Precision (+28% DMG)</strong> vs flyers, light armor, sundered foes &amp; Cinder Cores; Lv.2+ snipes Necromancers &amp; Priests first.</td>
+            </tr>
+            <tr>
+              <td><strong>Siege Bombard Mortar</strong></td>
+              <td><kbd>2</kbd></td>
+              <td class="num">120g</td>
+              <td class="num">670g</td>
+              <td>Ground AoE</td>
+              <td><strong>Sunder (-36% to -48% Armor)</strong>, 1-shot 6-layer Ice Shield shatter, <strong>100% Anti-Heal Burn</strong>, and <code>4.60u</code> Campfire Warmth.</td>
+            </tr>
+            <tr>
+              <td><strong>Arcane Obelisk</strong></td>
+              <td><kbd>3</kbd></td>
+              <td class="num">105g</td>
+              <td class="num">600g</td>
+              <td>Ground &amp; Air</td>
+              <td><strong>100% Armor-Ignoring</strong> 3–6 target chain lightning, <code>42%–58%</code> slow, and <strong>+15% to +24% Arcane Shock</strong> team damage amp.</td>
+            </tr>
+            <tr>
+              <td><strong>Bastion Garrison</strong></td>
+              <td><kbd>4</kbd></td>
+              <td class="num">80g</td>
+              <td class="num">500g</td>
+              <td>Ground Melee</td>
+              <td>Deploys <strong>3 Armored Knights</strong> to break enemy Sprint, <code>4.60u</code> <strong>Garrison Brace</strong> stun resistance, and Lv.2+ Campfire Warmth.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ranger">2. Ranger Archer Tower (<code>archer</code> · Hotkey <kbd>1</kbd>)</h2>
+      <p>
+        Your indispensable anti-air and specialist assassin. Starting at <strong>Lv.2 Stone Watchtower (155g total)</strong>, its targeting selector locks onto <strong>Shadow Necromancers</strong>, <strong>Spellbane Priests</strong>, and <strong>Cinder Cores</strong> before frontline fodder—letting you trigger <code>0.22s</code> <em>Soul Collapse</em> on skeleton vanguards without wasting bolts on shields.
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Ranger Archer Tower Lv.1–Lv.4 Awakening Progression</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier &amp; Title</th>
+              <th scope="col">Step / Total Gold</th>
+              <th scope="col">Damage × Volley</th>
+              <th scope="col">Reload</th>
+              <th scope="col">Base / Precision DPS</th>
+              <th scope="col">Range</th>
+              <th scope="col">Armor Pen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lv.1 Timber Watchpost</strong></td>
+              <td class="num">75g / 75g</td>
+              <td class="num">22 × 1</td>
+              <td class="num">0.55s</td>
+              <td class="num">40.0 / 51.2</td>
+              <td class="num">3.65u</td>
+              <td class="num">0%</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.2 Stone Watchtower</strong></td>
+              <td class="num">+80g / 155g</td>
+              <td class="num">35 × 1</td>
+              <td class="num">0.49s</td>
+              <td class="num">71.4 / 91.4</td>
+              <td class="num">3.90u</td>
+              <td class="num">5%</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.3 Heavy Arbalest</strong></td>
+              <td class="num">+130g / 285g</td>
+              <td class="num">54 × 1</td>
+              <td class="num">0.43s</td>
+              <td class="num">125.6 / 160.8</td>
+              <td class="num">4.15u</td>
+              <td class="num">10%</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.4 Hawkeye Twin-Bolt · Awakened</strong></td>
+              <td class="num">+235g / 520g</td>
+              <td class="num">74 × 2</td>
+              <td class="num">0.37s</td>
+              <td class="num">400.0 / 512.0</td>
+              <td class="num">4.40u</td>
+              <td class="num">15%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="bombard">3. Siege Bombard Mortar (<code>bombard</code> · Hotkey <kbd>2</kbd>)</h2>
+      <p>
+        The physical backbone of every mid-to-late fortress. Even a single Lv.1 Bronze Mortar provides three irreplaceable utilities: <strong>Armor Sunder</strong> (stripping <code>36%–48%</code> armor and disabling Bulwark arrow deflection), <strong>Cauterizing Burn</strong> (blocking 100% of Sporefen mist &amp; Priest healing), and a <strong><code>4.60u</code> Campfire Warmth</strong> ring. It also shatters all 6 hits of a <em>Glacier Prismguard</em> or <em>Frostwatch Titan</em> ice shield in one blast.
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Siege Bombard Mortar Lv.1–Lv.4 Awakening Progression</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier &amp; Title</th>
+              <th scope="col">Step / Total Gold</th>
+              <th scope="col">Shell DMG</th>
+              <th scope="col">Reload</th>
+              <th scope="col">Splash / Range</th>
+              <th scope="col">Pen / Sunder</th>
+              <th scope="col">Anti-Heal Burn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lv.1 Bronze Mortar</strong></td>
+              <td class="num">120g / 120g</td>
+              <td class="num">56</td>
+              <td class="num">1.68s</td>
+              <td class="num">1.42u / 4.20u</td>
+              <td class="num">22% / -36% (3.6s)</td>
+              <td class="num">10 DPS × 2.4s</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.2 Reforged Siege Gun</strong></td>
+              <td class="num">+110g / 230g</td>
+              <td class="num">88</td>
+              <td class="num">1.52s</td>
+              <td class="num">1.60u / 4.50u</td>
+              <td class="num">30% / -40% (3.6s)</td>
+              <td class="num">15 DPS × 2.6s</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.3 Obsidian Cannon</strong></td>
+              <td class="num">+175g / 405g</td>
+              <td class="num">136</td>
+              <td class="num">1.36s</td>
+              <td class="num">1.80u / 4.80u</td>
+              <td class="num">38% / -44% (3.8s)</td>
+              <td class="num">22 DPS × 2.8s</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.4 Magmacore Titan Howitzer</strong></td>
+              <td class="num">+265g / 670g</td>
+              <td class="num">208</td>
+              <td class="num">1.20s</td>
+              <td class="num">2.05u / 5.10u</td>
+              <td class="num">48% / -48% (4.0s)</td>
+              <td class="num">34 DPS × 3.2s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="arcane">4. Arcane Obelisk (<code>arcane</code> · Hotkey <kbd>3</kbd>)</h2>
+      <p>
+        Arcane Obelisks bypass physical armor entirely (<code>ignoreArmor: true</code>), arcing across <code>3 to 6</code> targets while applying both a movement slow and <strong>Arcane Shock Vulnerability</strong>—a multiplicative debuff that increases damage taken from <em>all</em> friendly towers and knights by <code>+15% to +24%</code>! (Caution: avoid spamming pure Arcane against <code>72%–82%</code> MR Dusk Gargoyles, Spellbane Priests, or Chapter 3's Gloomspore Sovereign shield.)
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Arcane Obelisk Lv.1–Lv.4 Awakening Progression</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier &amp; Title</th>
+              <th scope="col">Step / Total Gold</th>
+              <th scope="col">Primary DMG</th>
+              <th scope="col">Reload</th>
+              <th scope="col">Chains (Retention)</th>
+              <th scope="col">Range / Bounce</th>
+              <th scope="col">Slow &amp; Team Amp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lv.1 Runic Obelisk</strong></td>
+              <td class="num">105g / 105g</td>
+              <td class="num">35</td>
+              <td class="num">1.05s</td>
+              <td class="num">3 (0.85×)</td>
+              <td class="num">3.65u / 2.40u</td>
+              <td class="num">42% (1.65s) · +15% Vuln</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.2 Starlight Spire</strong></td>
+              <td class="num">+95g / 200g</td>
+              <td class="num">54</td>
+              <td class="num">0.95s</td>
+              <td class="num">4 (0.87×)</td>
+              <td class="num">3.92u / 2.55u</td>
+              <td class="num">47% (1.85s) · +18% Vuln</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.3 Void Stormspire</strong></td>
+              <td class="num">+155g / 355g</td>
+              <td class="num">82</td>
+              <td class="num">0.85s</td>
+              <td class="num">5 (0.89×)</td>
+              <td class="num">4.20u / 2.72u</td>
+              <td class="num">53% (2.10s) · +21% Vuln</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.4 Astral Sanctum Monolith</strong></td>
+              <td class="num">+245g / 600g</td>
+              <td class="num">124</td>
+              <td class="num">0.74s</td>
+              <td class="num">6 (0.91×)</td>
+              <td class="num">4.50u / 2.92u</td>
+              <td class="num">58% (2.40s) · +24% Vuln</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="garrison">5. Bastion Garrison &amp; 4 Soldier Evolution Tiers (<code>garrison</code> · Hotkey <kbd>4</kbd>)</h2>
+      <p>
+        Every Bastion Garrison commands <strong>3 persistent 3D knights</strong> on the road plus a <code>4.60u</code> <strong>Garrison Brace</strong> stun-dampening aura. Upgrading to Lv.2 unlocks <strong>Campfire Warmth (<code>4.60u</code>)</strong>, while Lv.3 and Lv.4 grant armor-piercing halberd cleave!
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Bastion Garrison Knight Stats (Per Soldier × 3 Active Defenders)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier &amp; Knight Unit</th>
+              <th scope="col">Step / Total Gold</th>
+              <th scope="col">HP (×3)</th>
+              <th scope="col">Armor</th>
+              <th scope="col">DMG / Interval (DPS)</th>
+              <th scope="col">Respawn</th>
+              <th scope="col">Rally / Cleave / Auras</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lv.1 Militia Footman</strong></td>
+              <td class="num">80g / 80g</td>
+              <td class="num">128 (384)</td>
+              <td class="num">18%</td>
+              <td class="num">16 / 0.78s (20.5)</td>
+              <td class="num">6.0s</td>
+              <td>2.85u · Sprint-break + 4.6u Brace</td>
+            </tr>
+            <tr>
+              <td><strong>Lv.2 Plumed Silver Knight</strong></td>
+              <td class="num">+75g / 155g</td>
+              <td class="num">220 (660)</td>
+              <td class="num">30%</td>
+              <td class="num">28 / 0.72s (38.9)</td>
+              <td class="num">5.2s</td>
+              <td>3.05u · Unlocks <strong>4.6u Campfire Warmth</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Lv.3 Royal Winged Paladin</strong></td>
+              <td class="num">+130g / 285g</td>
+              <td class="num">360 (1,080)</td>
+              <td class="num">42%</td>
+              <td class="num">44 / 0.66s (66.7)</td>
+              <td class="num">4.5s</td>
+              <td>3.25u · <strong>0.75u Halberd Cleave</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Lv.4 Seraphic Temple Commander</strong></td>
+              <td class="num">+215g / 500g</td>
+              <td class="num">550 (1,650)</td>
+              <td class="num">54%</td>
+              <td class="num">68 / 0.60s (113.3)</td>
+              <td class="num">3.8s</td>
+              <td>3.50u · <strong>0.96u Cleave</strong> + Warmth + Brace</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="synergies">6. Multiplicative Synergy Builds &amp; Enemy Counter Matrix</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">The Golden Triangle Kill-Box</span>
+          <h3>Sunder + Arcane Shock + Twin-Bolt Precision</h3>
+          <p>
+            Against an <code>80%</code> Armor <strong>Bulwark Shieldguard</strong> (which normally deflects <code>82%</code> of arrows), a lone Ranger tower barely scratches the paint. Add one <strong>Siege Bombard</strong> (<code>-48%</code> Sunder + <code>48%</code> Armor Pen) and one <strong>Arcane Obelisk</strong> (<code>+24%</code> Vulnerability): deflection vanishes, Sunder flags the target for <strong><code>+28%</code> Hunter's Precision</strong>, and Twin-Bolt DPS multiplies over <strong><code>4.6×</code></strong>!
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-spore">Endless Wave 31+ Scaling</span>
+          <h3>Pinnacle Overclock Formula</h3>
+          <p>
+            Once a tower reaches Lv.4 Awakening in Endless Calamity Mode, repeated upgrades forge <strong>Pinnacle Overclock</strong> ranks:
+          </p>
+          <pre><code>Cost(rank) = round((240 × 1.40^rank) / 10) × 10</code></pre>
+          <p>
+            Each rank adds <strong><code>+12%</code> damage</strong> (unlimited linear scaling) and <strong><code>+3%</code> fire rate</strong> (up to <code>1.55×</code> speed cap). Focus your first 3 Overclock ranks (<code>240g, 340g, 470g</code>) on a central Lv.4 Hawkeye Crossbow and Lv.4 Magmacore Howitzer!
+          </p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>13 Regular &amp; Elite Monster Defense Matchups (v1.4.0)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Monster Archetype</th>
+              <th scope="col">Base HP / Spd</th>
+              <th scope="col">Armor / MR</th>
+              <th scope="col">Special Trait</th>
+              <th scope="col">Best Tower Counter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Skeleton Footman</strong></td>
+              <td class="num">58 / 1.08</td>
+              <td class="num">10% / 0%</td>
+              <td><code>1.25×</code> Sprint until blocked</td>
+              <td>Garrison block + Bombard / Arcane AoE</td>
+            </tr>
+            <tr>
+              <td><strong>Magma Hound (Pack of 3)</strong></td>
+              <td class="num">45 / 1.48</td>
+              <td class="num">0% / 0%</td>
+              <td><code>1.32×</code> Sprint rush</td>
+              <td>Garrison choke-point + Ranger (+28% light armor)</td>
+            </tr>
+            <tr>
+              <td><strong>Spellbane Priest</strong></td>
+              <td class="num">118 / 0.96</td>
+              <td class="num">0% / 72%</td>
+              <td>Heals 4 allies + <code>+22%</code> MR Ward</td>
+              <td>Lv.2+ Ranger priority snipe + Bombard Burn</td>
+            </tr>
+            <tr>
+              <td><strong>Dusk Gargoyle (Flying)</strong></td>
+              <td class="num">68 / 1.30</td>
+              <td class="num">0% / 82%</td>
+              <td>Airborne; resists Arcane</td>
+              <td>Lv.2–Lv.4 Ranger Archer (+28% anti-air bonus)</td>
+            </tr>
+            <tr>
+              <td><strong>Iron Juggernaut</strong></td>
+              <td class="num">210 / 0.78</td>
+              <td class="num">64% / 0%</td>
+              <td>12 Block, 45% Arrow Deflect</td>
+              <td>Arcane Obelisk + Bombard Sunder</td>
+            </tr>
+            <tr>
+              <td><strong>Bulwark Shieldguard</strong></td>
+              <td class="num">240 / 0.84</td>
+              <td class="num">80% / 0%</td>
+              <td>18 Block, <strong>82% Arrow Deflect</strong></td>
+              <td>Bombard Sunder strips deflection immediately</td>
+            </tr>
+            <tr>
+              <td><strong>Spore Broodhost</strong></td>
+              <td class="num">168 / 0.90</td>
+              <td class="num">58% / 18%</td>
+              <td>Splits into 3 <em>Glow Sporelings</em> (34 HP)</td>
+              <td>Bombard splash + Burn centered on Garrison</td>
+            </tr>
+            <tr>
+              <td><strong>Crag Boulder-Hurler</strong></td>
+              <td class="num">215 / 0.80</td>
+              <td class="num">60% / 10%</td>
+              <td>Stuns towers for <code>1.45s</code> from <code>5.2u</code></td>
+              <td>Melee Garrison engage stops hurling; 4.6u Brace</td>
+            </tr>
+            <tr>
+              <td><strong>Glacier Prismguard</strong></td>
+              <td class="num">156 / 0.96</td>
+              <td class="num">56% / 28%</td>
+              <td>6-hit Ice Shield (slow-immune)</td>
+              <td>1 Siege Bombard shell shatters all 6 ice layers</td>
+            </tr>
+            <tr>
+              <td><strong>Cindercore Warden</strong></td>
+              <td class="num">215 / 0.86</td>
+              <td class="num">60% / 28%</td>
+              <td>Drops <code>2.5s</code> revive Cinder Core</td>
+              <td>Lv.2+ Ranger snipes 0-armor Core (+28% DMG)</td>
+            </tr>
+            <tr>
+              <td><strong>Shadow Necromancer (v1.4)</strong></td>
+              <td class="num">168 / 0.84</td>
+              <td class="num">10% / 72%</td>
+              <td>3× <em>Skeleton Vanguard</em> + <em>Shadow Sigil</em></td>
+              <td>Lv.2+ Ranger snipe triggers <strong>0.22s Soul Collapse</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Ready to put these synergies to the ultimate test? Head over to our <a href="../boss-guide/"><strong>6-Chapter Boss &amp; Necromancer Counter Guide →</strong></a> or <a href="../"><strong>jump straight into the live WebGL2 game →</strong></a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-ftr">
+    <div class="wrap">
+      <nav class="ftr-links" aria-label="Footer">
+        <a href="../">Play Cinderkeep</a>
+        <a href="../how-to-play/">Strategy &amp; Early-Call Math</a>
+        <a href="../towers-and-synergies/">Tower Lv.1–4 Tables</a>
+        <a href="../boss-guide/">Boss &amp; Necromancer Guide</a>
+        <a href="../500kb-webgl2-engine/">500KB Raw WebGL2 Architecture</a>
+      </nav>
+      <p style="margin:0;color:var(--dim);font-size:0.82rem;">
+        © 2026 <strong>Doghouse Studio</strong> · Cinderkeep v1.4.0 · Exact Balance Tables from <code>src/core/balance.js</code>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/growth-tracker.js" defer></script>
+</body>
+</html>

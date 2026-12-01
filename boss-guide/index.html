@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinderkeep Boss Guide — 6 Bosses &amp; Bone-Crown Necromancer</title>
+  <meta name="description" content="Defeat all 6 Cinderkeep bosses and the v1.4 Bone-Crown Necromancer: Crimson Oni Warlord dash baiting, Shadow Sigil anti-heal counters, and Endless mutators.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090B11">
+  <link rel="canonical" href="https://jojotechs.github.io/cinderkeep/boss-guide/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cinderkeep">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cinderkeep Boss Guide — Crimson Oni Warlord, Bone-Crown Necromancer &amp; Endless">
+  <meta property="og:description" content="Exact boss HP, skills, anti-cheese Unstoppable tenacity thresholds, Shadow Sigil suppression, and Endless dual-boss scaling.">
+  <meta property="og:url" content="https://jojotechs.github.io/cinderkeep/boss-guide/">
+  <meta property="og:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cinderkeep Boss &amp; Bone-Crown Necromancer Tactical Guide">
+  <meta name="twitter:description" content="How to bait Crimson Oni Warlord's 2.0s Iaido Dash, trigger 0.22s Necromancer Soul Collapse, and survive Wave 31+ Dual Bosses.">
+  <meta name="twitter:image" content="https://jojotechs.github.io/cinderkeep/assets/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Cinderkeep", "item": "https://jojotechs.github.io/cinderkeep/" },
+          { "@type": "ListItem", "position": 2, "name": "Boss & Necromancer Guide", "item": "https://jojotechs.github.io/cinderkeep/boss-guide/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Cinderkeep Six-Chapter Boss & Bone-Crown Necromancer Counterplay Guide",
+        "description": "Complete tactical breakdown of Cinderkeep v1.4.0 boss anti-cheese tenacity rules, Crimson Oni Warlord dash baiting, Shadow Sigil healing suppression, and Endless Calamity scaling.",
+        "author": { "@type": "Organization", "name": "Doghouse Studio" },
+        "publisher": { "@type": "Organization", "name": "Doghouse Studio" },
+        "image": "https://jojotechs.github.io/cinderkeep/assets/og-cover.png",
+        "mainEntityOfPage": "https://jojotechs.github.io/cinderkeep/boss-guide/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can't I stall Cinderkeep bosses forever with Garrison knights or Arcane slows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every boss carries a 1.12u wide-arc cleave (30% armor pen), caps movement slows at 22%, and triggers Unstoppable Tenacity (3.2s slow immunity, +28% move speed, and phase-walking through knights) whenever slowed for 3.2 cumulative seconds or stalled within 0.80u for 4.5 seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you beat Crimson Oni Warlord in Chapter 2 Maplewatch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Crimson Oni Warlord triggers Iaido Dash (leaping 2.20u past defenders for 115 armor-piercing slash damage) after being blocked for 2.0 seconds, and casts Asura Warcry (+28% speed/attack frenzy) at 50% HP. Place one forward Garrison near the bridge entrance to bait the dash early into a mid-map Bombard + Ranger + Arcane kill-zone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you counter Bone-Crown Shadow Necromancer and Shadow Sigil?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pair a Lv.2+ Ranger Archer Tower with a Siege Bombard Mortar. Bombard's Cauterizing Burn blocks 100% of Spellbane Priest and Sporefen healing, while Lv.2+ Rangers ignore frontline summons to snipe the 10%-armor Necromancer directly—triggering Soul Collapse to shatter all three Skeleton Vanguards in 0.22 seconds."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-hdr">
+    <div class="wrap hdr-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" width="22" height="22" alt="Cinderkeep crest">
+        <span>CINDERKEEP</span>
+        <span class="brand-sub">Boss Bestiary</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-cta" href="../">▶ Play Now</a>
+        <a href="../how-to-play/">How to Play</a>
+        <a href="../towers-and-synergies/">Towers &amp; Stats</a>
+        <a href="../boss-guide/" aria-current="page">Boss Guide</a>
+        <a href="../500kb-webgl2-engine/">500KB Engine</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Cinderkeep</a></li>
+        <li>Six-Chapter Bosses &amp; Necromancer Guide</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>Cinderkeep Boss Guide: Six Warlords, Bone-Crown Necromancer &amp; Endless Scaling</h1>
+      <p class="lead">
+        Classic tower defense exploits—infinite single-knight chump-blocking or permanent 60% slow-locking—will get your citadel overrun in <strong>Cinderkeep v1.4.0</strong>. Every Chapter Wave 5 warlord is engineered with asymmetric anti-cheese mechanics, culminating in v1.4.0's backline specialist <strong>Bone-Crown / Shadow Necromancer</strong> and Wave 31+ Dual-Boss Calamity rotations.
+      </p>
+
+      <div class="play-banner">
+        <div>
+          <strong>Challenge all 6 Bosses right in your browser:</strong> Instant WebGL2 launch, zero download required.
+        </div>
+        <a class="px-btn px-btn-amber" href="../">▶ Enter the Fortress Now</a>
+      </div>
+
+      <h2>1. Global Boss Anti-Cheese Baseline (<code>BOSS_MECHANICS</code>)</h2>
+      <p>
+        Before diving into individual boss kits, keep three universal rules from <code>src/core/balance.js</code> in mind—every boss costs <strong><code>8 fortress lives</code></strong> if it reaches your gate:
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-red">Anti-Relay Block</span>
+          <h3>1.12u Wide-Arc Cleave</h3>
+          <p>Boss melee swings strike <strong>all</strong> knights within <code>1.12u–1.20u</code> simultaneously with <code>30%</code> armor penetration and <code>0.32u–0.40u</code> knockback, defeating 1-by-1 soldier relay stalling.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-cold">Slow Resilience</span>
+          <h3>22% Max Slow Cap</h3>
+          <p>Arcane slows are capped at <strong><code>22%</code></strong> on bosses (minimum speed multiplier <code>0.78×</code>), while Chapter 5's <em>Frostwatch Titan</em> is <strong>100% immune to all slows</strong> permanently.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Anti-Stall Surge</span>
+          <h3>Unstoppable Tenacity (3.2s)</h3>
+          <p>Accumulating <code>3.2s</code> of slow or stalling within <code>0.80u</code> for <code>4.5s</code> triggers <strong>Unstoppable</strong> for <code>3.2s</code> (<code>5.5s</code> CD): <code>+28%</code> move speed, slow-immune, and walks straight through defenders!</p>
+        </div>
+      </div>
+
+      <h2 id="necromancer">2. v1.4.0 Spotlight: Bone-Crown Shadow Necromancer &amp; Shadow Sigil</h2>
+      <p>
+        Introduced from <strong>Chapter 3 Sporefen (Wave 4)</strong> through Chapter 6 and Endless Mode, the <strong>Bone-Crown / Shadow Necromancer</strong> (<code>necromancer</code> · <code>168 base HP</code>, <code>10% Armor</code>, <strong><code>72% Magic Resist</code></strong>, <code>22g</code> bounty) punishes frontline AoE tunnel-vision with a dual-skill kit:
+      </p>
+      <ul>
+        <li><strong>Frontline Bone Vanguard &amp; Soul-Link (<code>necroSummon</code>):</strong> After a crisp <code>0.38s</code> staff-raise windup (first cast at <code>1.8s</code>, <code>7.2s</code> cooldown, up to 3 casts), spawns a 3-abreast wall of <em>Skeleton Vanguards</em> (<code>42 HP</code> scaled, <code>15%</code> armor, <code>6</code> shield block, <code>0g</code> bounty) <code>1.15u</code> ahead to soak tower fire.</li>
+        <li><strong>Shadow Sigil Ground Curse (<code>shadowAoE</code>):</strong> Every <code>6.4s</code> (<code>3.80u</code> cast range), locates your densest cluster of Garrison knights and brands a <code>1.25u</code> octagonal <strong>Shadow Sigil</strong> underneath them—dealing <code>22</code> scaled shadow burst (ignoring half of knight armor), ticking <code>12 DPS</code> for <code>2.6s</code>, and chilling defender attack speed to <code>0.82×</code> and move speed to <code>0.72×</code>.</li>
+        <li><strong>Healing Escort Synergy:</strong> Necromancers march alongside <em>Spellbane Priests</em> (<code>72% MR</code>, pulsing <code>6% maxHP + 14</code> heals + <code>+22% MR</code> wards every <code>3.4s</code>).</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Exact Hard Counter — Soul Collapse (<code>0.22s</code>) + Cauterizing Burn:</strong><br>
+        1) Upgrade at least one <strong>Ranger Archer Tower to Lv.2+ (155g)</strong> covering the mid-lane. Lv.2+ Rangers bypass the 3 Skeleton Vanguards to target the Necromancer's <code>10%</code> physical armor directly (+28% Hunter's Precision!). The instant the Necromancer dies, its soul-link snaps and <strong>all summoned Skeleton Vanguards shatter within <code>0.22 seconds</code></strong>!<br>
+        2) Pair with a <strong>Siege Bombard Mortar</strong> so its <code>2.4s–3.2s</code> Burn DoT suppresses <strong>100% of Priest &amp; Sporemist healing</strong> while splash damage clears stunned stragglers.
+      </div>
+
+      <h2 id="six-bosses">3. Complete Six-Chapter Boss Stats &amp; Counter Matrix</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Cinderkeep v1.4.0 Chapter Bosses (Exact Wave 5 Base Combat Panels)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ch. &amp; Boss Name</th>
+              <th scope="col">HP / Spd</th>
+              <th scope="col">Armor / MR / Deflect</th>
+              <th scope="col">Signature Skills (Skill A + Skill B)</th>
+              <th scope="col">Winning Counterplay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ch.1 Bone Colossus</strong><br><small>Timberkeep</small></td>
+              <td class="num">2,550<br>0.60 u/s</td>
+              <td class="num">44% Armor<br>10% MR · 65% Defl</td>
+              <td><strong>Earthshatter Slam:</strong> 90 DMG + 1.5s AoE stun.<br><strong>Bone Vanguard (65% / 30% HP):</strong> Summons 2 Bulwark Shieldguards ahead.</td>
+              <td>Siege Bombard Sunder strips 65% arrow deflection &amp; melts summoned Shieldguards.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.2 Crimson Oni Warlord</strong><br><small>Maplewatch</small></td>
+              <td class="num">3,400<br>0.64 u/s</td>
+              <td class="num">46% Armor<br>18% MR · 60% Defl</td>
+              <td><strong>Iaido Dash:</strong> Blocked ≥2.0s → dashes <code>2.20u</code> through knights (115 pen DMG).<br><strong>Asura Warcry (50% HP):</strong> <code>+28%</code> spd/atk + 3.2s Unstoppable + ally haste.</td>
+              <td>Never stack Garrisons at the gate! Bait Iaido Dash early with 1 forward Garrison into a mid-map Bombard + Arcane + Ranger crossfire.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.3 Gloomspore Sovereign</strong><br><small>Sporefen (12 HP/s regen)</small></td>
+              <td class="num">4,100<br>0.58 u/s</td>
+              <td class="num">34% Armor<br>48% MR · 50% Defl</td>
+              <td><strong>Corrosive Miasma:</strong> Melts melee for 7% maxHP/s + 11 DPS.<br><strong>Spore Carapace (8.8s CD):</strong> -78% magic DMG, heals +20 per magic hit; breaks on <code>220</code> physical DMG for <code>130</code> bonus shatter DMG!<br><strong>Spore Split (60% / 28% HP):</strong> Spawns 2 Broodhosts.</td>
+              <td>Avoid Arcane spam (it heals the shield!). Focus Lv.3/4 Bombard Burn (100% anti-heal) + Ranger bolts to shatter Carapace in &lt;1.5s.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.4 Sunscar Runic Golem</strong><br><small>Crimson Gorge</small></td>
+              <td class="num">5,100<br>0.55 u/s</td>
+              <td class="num">52% Armor<br>14% MR · 65% Defl</td>
+              <td><strong>Boulder Charge (8.4s CD):</strong> <code>2.05×</code> speed <code>2.60u</code> trample (115 DMG + 1.25s stun).<br><strong>Sandstorm Tremor (7.4s CD):</strong> Stuns 2 towers (1.0s) &amp; cuts fire rate by <code>48%</code> for 4.0s.</td>
+              <td>Place 2 Garrisons so all DPS pads sit inside <code>4.60u</code> <strong>Garrison Brace</strong>; melt 52% granite armor with Lv.4 Bombard + Arcane Monolith.</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.5 Frostwatch Titan</strong><br><small>Frosthold (Slow-Immune)</small></td>
+              <td class="num">4,850<br>0.56 u/s</td>
+              <td class="num">42% Armor<br>22% MR · 6 Ice Hits</td>
+              <td><strong>Permafrost Core:</strong> 100% immune to slow.<br><strong>Glacial Freeze (9.4s CD):</strong> Freezes 1–2 towers for <code>4.5s</code> (tap to shatter!).<br><strong>Whiteout Nova (7.8s CD):</strong> Chills knights (-34% atk, -30% move).</td>
+              <td>1 Bombard shell breaks all 6 Ice Prism layers + warms neighbours; <strong>immediately click/tap frozen towers</strong> to shatter ice!</td>
+            </tr>
+            <tr>
+              <td><strong>Ch.6 Ashen Magma Lord</strong><br><small>Cinderwastes (10 HP/s regen)</small></td>
+              <td class="num">7,600<br>0.58 u/s</td>
+              <td class="num">46% → 30% Armor<br>26% MR · 58% Defl</td>
+              <td><strong>Hellfire Aura:</strong> 7% maxHP/s + 16 DPS burn.<br><strong>Cataclysm Meteor (7.6s CD):</strong> 2 meteors (135 DMG, 1.0s tower stun, 22 DPS scorch).<br><strong>Molten Awakening (45% HP):</strong> Sheds shell (armor → 30%, <code>+32%</code> spd, 3.8s Unstoppable) &amp; spawns 2 <em>Cindercore Wardens</em>!</td>
+              <td>Full 4-class Lv.4 Awakening: Bombard anti-heal &amp; Sunder, Arcane +24% Shock, Braced Twin-Bolt Rangers to snipe both Boss &amp; 2.5s Cinder Cores!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="endless">4. Endless Calamity Mode (Wave 31+): Dual Bosses &amp; Inflation Math</h2>
+      <p>
+        Clearing Wave 30 transitions into <strong>Endless Calamity Mode</strong> with a fresh <code>1,750g</code> war chest. Every 5 waves (Global Waves <code>35, 40, 45, 50...</code>), <strong>two Chapter Bosses spawn back-to-back</strong> (primary biome boss at <code>0.90×</code> endless boss scale + opposite biome partner <code>(bIdx + 3) % 6</code> at <code>0.82×</code> scale, <code>3.2s</code> apart) while stacking 1 to 3 active Calamity Mutators:
+      </p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>Endless Calamity Piecewise Exponential HP Scaling &amp; Mutator Pool</caption>
+          <thead>
+            <tr>
+              <th scope="col">Endless Wave Tier</th>
+              <th scope="col">Global Waves</th>
+              <th scope="col">HP Multiplier Formula (<code>computeEndlessHpMul</code>)</th>
+              <th scope="col">Active Mutators</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tier 1 · Awakening</strong></td>
+              <td class="num">W31 – W40 (E1–E10)</td>
+              <td><code>3.15 × 1.090^(e - 1)</code> (<code>3.15× → 6.84×</code>)</td>
+              <td>1 Mutator (E1–E5), 2 Mutators (E6–E10)</td>
+            </tr>
+            <tr>
+              <td><strong>Tier 2 · Cataclysm</strong></td>
+              <td class="num">W41 – W50 (E11–E20)</td>
+              <td><code>6.84 × 1.148^(e - 10)</code> (<code>7.85× → 27.2×</code>)</td>
+              <td>2 Mutators (E11–E15), <strong>3 Mutators (E16+)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Tier 3 · Singularity</strong></td>
+              <td class="num">W51+ (E21+)</td>
+              <td><code>27.2 × 1.225^(e - 20)</code> (steep endgame wall!)</td>
+              <td>3 Stacking Mutators + Dual Boss every 5w</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>The 6 Endless Mutators:</strong> <em>Iron Phalanx</em> (<code>+16%</code> armor, <code>+12</code> block), <em>Spell Eclipse</em> (<code>+24%</code> MR, <code>1.35×</code> faster slow decay), <em>Blood Haste</em> (<code>1.14×</code> speed, <code>1.28×</code> at low HP), <em>Spore Fission</em> (+3 extra Spore Broodhosts per wave), <em>Permafrost Gale</em> (freezes towers for <code>2.6s</code> every <code>13s</code>), and <em>Undying Cindercore</em> (grants <code>2.5s</code> Cinder Core revive to Juggernauts, Shieldguards &amp; Boulder-Hurlers!).</li>
+        <li><strong>Survival Blueprint:</strong> Never leave a kill-box without a <strong>Lv.4 Hawkeye Twin-Bolt Crossbow</strong> (to pop <em>Undying Cindercore</em> revives in under <code>2.5s</code>) and funnel surplus gold into <strong>Pinnacle Overclock</strong> ranks (<code>+12% DMG</code> per rank) on your central Howitzer + Crossbow pair.</li>
+      </ul>
+
+      <p>
+        Curious how all 6 bosses, 36 animated terrain columns, and dynamic point-lit shadows fit inside ~500KB with zero game engine? Read our <a href="../500kb-webgl2-engine/"><strong>Raw WebGL2 &amp; Bayer Dithering Engineering Deep Dive →</strong></a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-ftr">
+    <div class="wrap">
+      <nav class="ftr-links" aria-label="Footer">
+        <a href="../">Play Cinderkeep</a>
+        <a href="../how-to-play/">Strategy &amp; Early-Call Math</a>
+        <a href="../towers-and-synergies/">Tower Lv.1–4 Tables</a>
+        <a href="../boss-guide/">Boss &amp; Necromancer Guide</a>
+        <a href="../500kb-webgl2-engine/">500KB Raw WebGL2 Architecture</a>
+      </nav>
+      <p style="margin:0;color:var(--dim);font-size:0.82rem;">
+        © 2026 <strong>Doghouse Studio</strong> · Cinderkeep v1.4.0 · Verified Boss &amp; Endless Calamity Reference.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/growth-tracker.js" defer></script>
+</body>
+</html>
