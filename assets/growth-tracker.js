@@ -12,6 +12,43 @@
   var LOG_KEY = 'ck_growth_events_v1';
   var DBG_KEY = 'ck_growth_debug_v1';
   var MAX_EVENTS = 60;
+  var DEFAULT_GA_ID = 'G-8P23PWV77S';
+  var DEFAULT_CF_BEACON = '6a6bfed164fe42a1bacabc9a574aacb3';
+
+  function initCloudflareRUM() {
+    var cfToken = window.CK_CF_BEACON || DEFAULT_CF_BEACON;
+    if (!cfToken || document.querySelector('script[data-cf-beacon]')) return;
+    var b = document.createElement('script');
+    b.defer = true;
+    b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    b.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+    if (document.head) {
+      document.head.appendChild(b);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (document.head) document.head.appendChild(b);
+      });
+    }
+  }
+
+  function initGA4() {
+    var gaId = window.CK_GA_ID || DEFAULT_GA_ID;
+    if (!gaId || typeof window.gtag === 'function') return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { send_page_view: true });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+    if (document.head) {
+      document.head.appendChild(s);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (document.head) document.head.appendChild(s);
+      });
+    }
+  }
 
   var memCtx = null;
   var memEvents = [];
@@ -403,6 +440,8 @@
     }
   }
 
+  initGA4();
+  initCloudflareRUM();
   initAttribution();
 
   // Listen to iframe postMessage from /game/index.html
